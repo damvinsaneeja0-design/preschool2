@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 Sujatha Pre School - Where Learning is Fun! 🎈</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #C7CEEA;
+            --pink: #FF9AA2;
+            --green: #B5EAD7;
+            --orange: #FFDAC1;
+            --dark: #2C3E50;
+            --light: #FFF5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #E8F6F3 50%, #FFF9E6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating Background Shapes */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) { top: 10%; left: 10%; width: 80px; height: 80px; background: var(--primary); border-radius: 50%; animation-delay: 0s; }
+        .shape:nth-child(2) { top: 70%; left: 80%; width: 100px; height: 100px; background: var(--secondary); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; animation-delay: 2s; }
+        .shape:nth-child(3) { top: 40%; left: 60%; width: 60px; height: 60px; background: var(--accent); border-radius: 50%; animation-delay: 4s; }
+        .shape:nth-child(4) { top: 80%; left: 20%; width: 120px; height: 120px; background: var(--purple); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation-delay: 6s; }
+        .shape:nth-child(5) { top: 20%; left: 70%; width: 70px; height: 70px; background: var(--pink); border-radius: 50%; animation-delay: 8s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(90deg, var(--primary), var(--pink));
+            padding: 15px 30px;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            background: var(--accent);
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 230, 109, 0.1) 10px,
+                rgba(255, 230, 109, 0.1) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0px var(--accent);
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 4px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        .feature-card h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 5px solid var(--green);
+        }
+
+        .form-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #E0E0E0;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+            background: #FAFAFA;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+            transform: scale(1.02);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, var(--primary), var(--pink));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 25px;
+            border: 3px solid var(--purple);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .search-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+        }
+
+        /* Student Cards */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .student-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .student-card:hover {
+            transform: translateY(-10px) rotate(-2deg);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .student-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .student-info {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: #FF4757;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* Attendance Section */
+        .attendance-header {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .date-display {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .attendance-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-present {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .stat-absent {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .attendance-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .attendance-item {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 8px solid #E0E0E0;
+        }
+
+        .attendance-item.present {
+            border-left-color: #28A745;
+            background: linear-gradient(90deg, rgba(40, 167, 69, 0.1), white);
+        }
+
+        .attendance-item.absent {
+            border-left-color: #DC3545;
+            background: linear-gradient(90deg, rgba(220, 53, 69, 0.1), white);
+        }
+
+        .attendance-student-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .attendance-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .attendance-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .att-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-present {
+            background: #28A745;
+            color: white;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-present:hover, .btn-present.active {
+            background: #218838;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+        }
+
+        .btn-absent {
+            background: #DC3545;
+            color: white;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .btn-absent:hover, .btn-absent.active {
+            background: #C82333;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.6);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .empty-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(400px);
+            transition: all 0.5s ease;
+            z-index: 2000;
+            border-left: 6px solid var(--secondary);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            font-size: 2rem;
+        }
+
+        .toast-message {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                justify-content: center;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            .nav-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 3000;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🏫 Sujatha Pre School</div>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showSection('register')">📝 Register</button>
+                <button class="nav-btn" onclick="showSection('students')">👶 Students</button>
+                <button class="nav-btn" onclick="showSection('attendance')">📋 Attendance</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>🌈 Welcome to Sujatha Pre School! 🎈</h1>
+                    <p>Where Every Child's Journey Begins with Joy & Learning! 🌟</p>
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/3b3d7fee78ab340326bb56816113297a6fbd3249.jpg" alt="Happy Kids Playing" class="hero-image">
+                    <p style="font-size: 1.2rem; color: #666; margin-top: 20px;">A place where imagination takes flight and dreams come true! ✨</p>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Creative Learning</h3>
+                    <p>Art, music, and play-based education for happy minds!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤗</div>
+                    <h3>Loving Care</h3>
+                    <p>Every child receives personalized attention and care!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Fun Activities</h3>
+                    <p>Games, puzzles, and adventures every single day!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Bright Future</h3>
+                    <p>Building foundation for lifelong learning success!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="section">
+            <div class="form-container">
+                <h2 class="form-title">🌟 New Student Registration 🌟</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label class="form-label">👶 Student Name</label>
+                        <input type="text" class="form-input" id="studentName" placeholder="Enter child's full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🎂 Age</label>
+                        <input type="number" class="form-input" id="studentAge" placeholder="How old is your child?" min="2" max="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">👨‍👩‍👧 Parent/Guardian Name</label>
+                        <input type="text" class="form-input" id="parentName" placeholder="Enter parent's name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📱 Contact Number</label>
+                        <input type="tel" class="form-input" id="contactNumber" placeholder="Enter phone number" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🏠 Address</label>
+                        <input type="text" class="form-input" id="address" placeholder="Enter home address" required>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        🚀 Register Now! 🎉
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="section">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search students by name..." onkeyup="searchStudents()">
+                <button class="search-btn" onclick="searchStudents()">Search 🔎</button>
+            </div>
+
+            <div id="studentsContainer" class="students-grid">
+                <!-- Student cards will be dynamically inserted here -->
+            </div>
+
+            <div id="emptyStudents" class="empty-state" style="display: none;">
+                <div class="empty-icon">📚</div>
+                <div class="empty-text">No Students Registered Yet!</div>
+                <p style="color: #666;">Click on Register to add your first student! 🌈</p>
+            </div>
+        </section>
+
+        <!-- Attendance Section -->
+        <section id="attendance" class="section">
+            <div class="attendance-header">
+                <div class="date-display" id="currentDate">📅 Today's Date</div>
+                <p style="color: #666; font-size: 1.1rem;">Mark attendance for all students! 🎯</p>
+                <div class="attendance-stats">
+                    <div class="stat-box stat-present">
+                        ✅ Present: <span id="presentCount">0</span>
+                    </div>
+                    <div class="stat-box stat-absent">
+                        ❌ Absent: <span id="absentCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="attendanceContainer" class="attendance-list">
+                <!-- Attendance items will be dynamically inserted here -->
+            </div>
+
+            <div id="emptyAttendance" class="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <div class="empty-text">No Students to Mark Attendance!</div>
+                <p style="color: #666;">Register students first to start tracking attendance! 🎒</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon">✅</span>
+        <span class="toast-message" id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // Initialize data from localStorage or empty arrays
+        let students = JSON.parse(localStorage.getItem('sujathaStudents')) || [];
+        let attendance = JSON.parse(localStorage.getItem('sujathaAttendance')) || {};
+
+        // Set current date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('currentDate').textContent = '📅 ' + new Date().toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Refresh data when switching sections
+            if (sectionName === 'students') {
+                displayStudents();
+            } else if (sectionName === 'attendance') {
+                displayAttendance();
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#C7CEEA', '#FF9AA2', '#B5EAD7'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const student = {
+                id: Date.now(),
+                name: document.getElementById('studentName').value.trim(),
+                age: document.getElementById('studentAge').value,
+                parent: document.getElementById('parentName').value.trim(),
+                contact: document.getElementById('contactNumber').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                registeredDate: new Date().toLocaleDateString()
+            };
+            
+            students.push(student);
+            localStorage.setItem('sujathaStudents', JSON.stringify(students));
+            
+            // Reset form
+            this.reset();
+            
+            // Show success effects
+            createConfetti();
+            showToast('🎉 Student registered successfully!', '🌟');
+            
+            // Switch to students section after a delay
+            setTimeout(() => {
+                document.querySelector('.nav-btn:nth-child(3)').click();
+            }, 1500);
+        });
+
+        // Display students
+        function displayStudents(filteredStudents = students) {
+            const container = document.getElementById('studentsContainer');
+            const emptyState = document.getElementById('emptyStudents');
+            
+            if (students.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            if (filteredStudents.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #666; font-size: 1.2rem;">🔍 No students found matching your search!</div>';
+                emptyState.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            container.innerHTML = filteredStudents.map(student => `
+                <div class="student-card">
+                    <button class="delete-btn" onclick="deleteStudent(${student.id})" title="Delete Student">🗑️</button>
+                    <div class="student-avatar">👶</div>
+                    <div class="student-name">${student.name}</div>
+                    <div class="student-info">🎂 Age: ${student.age} years</div>
+                    <div class="student-info">👨‍👩‍👧 Parent: ${student.parent}</div>
+                    <div class="student-info">📱 Contact: ${student.contact}</div>
+                    <div class="student-info">🏠 ${student.address}</div>
+                    <div class="student-info" style="color: #999; font-size: 0.85rem; margin-top: 10px;">📅 Registered: ${student.registeredDate}</div>
+                </div>
+            `).join('');
+        }
+
+        // Search students
+        function searchStudents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = students.filter(s => s.name.toLowerCase().includes(searchTerm));
+            displayStudents(filtered);
+        }
+
+        // Delete student
+        function deleteStudent(id) {
+            if (confirm('Are you sure you want to delete this student? 🗑️')) {
+                students = students.filter(s => s.id !== id);
+                localStorage.setItem('sujathaStudents', JSON.stringify(students));
+                
+                // Remove attendance records for this student
+                delete attendance[id];
+                localStorage.setItem('sujathaAttendance', JSON.stringify(attendance));
+                
+                displayStudents();
+                showToast('Student deleted successfully!', '🗑️');
+            }
+        }
+
+        // Display attendance
+        function displayAttendance() {
+            const container = document.getElementById('attendanceContainer');
+            const emptyState = document.getElementById('emptyAttendance');
+            
+            if (students.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                document.querySelector('.attendance-header').style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            document.querySelector('.attendance-header').style.display = 'block';
+            
+            let presentCount = 0;
+            let absentCount = 0;
+            
+            container.innerHTML = students.map(student => {
+                const status = attendance[student.id]?.[today];
+                if (status === 'present') presentCount++;
+                if (status === 'absent') absentCount++;
+                
+                return `
+                    <div class="attendance-item ${status || ''}">
+                        <div class="attendance-student-info">
+                            <div class="attendance-avatar">👶</div>
+                            <div>
+                                <div style="font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--dark);">${student.name}</div>
+                                <div style="color: #666; font-size: 0.9rem;">Age: ${student.age} | Class: Preschool</div>
+                            </div>
+                        </div>
+                        <div class="attendance-buttons">
+                            <button class="att-btn btn-present ${status === 'present' ? 'active' : ''}" 
+                                    onclick="markAttendance(${student.id}, 'present')">
+                                ✅ Present
+                            </button>
+                            <button class="att-btn btn-absent ${status === 'absent' ? 'active' : ''}" 
+                                    onclick="markAttendance(${student.id}, 'absent')">
+                                ❌ Absent
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('presentCount').textContent = presentCount;
+            document.getElementById('absentCount').textContent = absentCount;
+        }
+
+        // Mark attendance
+        function markAttendance(studentId, status) {
+            if (!attendance[studentId]) {
+                attendance[studentId] = {};
+            }
+            attendance[studentId][today] = status;
+            localStorage.setItem('sujathaAttendance', JSON.stringify(attendance));
+            
+            displayAttendance();
+            
+            const message = status === 'present' ? '✅ Marked as Present!' : '❌ Marked as Absent!';
+            const icon = status === 'present' ? '✅' : '❌';
+            showToast(message, icon);
+        }
+
+        // Initialize
+        displayStudents();
+        
+        // Add some fun interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover sound effect simulation (visual feedback)
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'scale(1)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
